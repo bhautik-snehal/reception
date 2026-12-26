@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bhautik & Snehal | Reception Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Gujarati:wght@400;500;600;700&family=Cinzel:wght@500;600;700&family=Great+Vibes&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Serif+Gujarati:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ivory: #fdf8f0;
+      --gold: #c69a3f;
+      --gold-light: #ecd28a;
+      --gold-dark: #8c6419;
+      --burgundy: #6b1525;
+      --burgundy-dark: #450b16;
+      --rose: #d9a7b0;
+      --text: #3d1c22;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', 'Noto Sans Devanagari', 'Anek Gujarati', sans-serif;
+      background: radial-gradient(circle at top, #fffaf2 0%, #f1e2c8 100%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      padding: 18px 12px 54px;
+    }
+
+    body.locked { overflow: hidden; }
+
+    #petals-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* Envelope Reveal */
+    .envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: radial-gradient(circle at center, #f6ead6 0%, #dbc29e 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1200px;
+      transition: opacity 0.8s ease 1.15s, visibility 0.8s ease 1.15s;
+    }
+
+    .envelope-overlay.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-box {
+      position: relative;
+      width: min(92vw, 440px);
+      height: min(76vh, 580px);
+      background: linear-gradient(160deg, #faf1e2 0%, #e7d4b5 100%);
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      box-shadow: 0 28px 65px rgba(69,11,22,0.32);
+      overflow: hidden;
+      transform-style: preserve-3d;
+    }
+
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 52%;
+      background: linear-gradient(180deg, #f1dfbe 0%, #dfd0b4 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-bottom: 2px solid var(--gold);
+      transform-origin: top center;
+      transition: transform 1.1s cubic-bezier(0.77, 0, 0.175, 1);
+      z-index: 3;
+      box-shadow: 0 10px 25px rgba(69,11,22,0.2);
+    }
+
+    .envelope-overlay.opened .env-flap { transform: rotateX(180deg); }
+
+    .env-bottom {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #f8ecda 0%, #e9d7b9 100%);
+      clip-path: polygon(0 100%, 0 42%, 50% 62%, 100% 42%, 100% 100%);
+      border-top: 1px solid rgba(198,154,63,0.5);
+      z-index: 2;
+    }
+
+    .env-seal-wrap {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 5;
+      text-align: center;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .envelope-overlay.opened .env-seal-wrap {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.7);
+      pointer-events: none;
+    }
+
+    .seal-btn {
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      border: 3px solid var(--gold-light);
+      background: radial-gradient(circle at 30% 30%, #8f2232, var(--burgundy), var(--burgundy-dark));
+      color: var(--gold-light);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+      box-shadow: 0 12px 30px rgba(69,11,22,0.45), 0 0 0 8px rgba(236,210,138,0.28);
+      animation: pulse 2.2s infinite ease-in-out;
+    }
+
+    .seal-monogram { font-family: 'Great Vibes', cursive; font-size: 2.1rem; line-height: 1; }
+    .seal-sub { font-size: 0.7rem; letter-spacing: 0.8px; margin-top: 4px; font-weight: 600; }
+    .seal-hint {
+      background: rgba(253,248,240,0.94);
+      border: 1px solid var(--gold);
+      border-radius: 20px;
+      padding: 5px 16px;
+      font-size: 0.8rem;
+      color: var(--burgundy-dark);
+      font-weight: 600;
+    }
+
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
+    .wrapper { width: 100%; max-width: 560px; position: relative; z-index: 10; }
+    .top-bar { display: flex; justify-content: flex-end; margin-bottom: 12px; }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: rgba(255,250,242,0.94);
+      border: 1.5px solid var(--gold);
+      border-radius: 30px;
+      padding: 3px;
+      gap: 2px;
+      box-shadow: 0 4px 12px rgba(69,11,22,0.12);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--burgundy);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 24px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .lang-btn.active { background: var(--burgundy); color: var(--gold-light); }
+
+    .card {
+      background: linear-gradient(180deg, #fffdf9 0%, #fcf2e1 55%, #f6e4c7 100%);
+      border: 2.5px solid var(--gold);
+      border-radius: 28px;
+      padding: 12px;
+      box-shadow: 0 24px 55px rgba(69,11,22,0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-arch {
+      border: 1.8px solid rgba(198,154,63,0.72);
+      border-radius: 190px 190px 22px 22px;
+      padding: 38px 20px 30px;
+      text-align: center;
+      position: relative;
+      background:
+        radial-gradient(circle at top center, rgba(236,210,138,0.26) 0%, transparent 48%),
+        linear-gradient(180deg, rgba(255,255,255,0.62) 0%, rgba(252,242,225,0.5) 100%);
+      overflow: hidden;
+    }
+
+    .lanterns {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 28px;
+      pointer-events: none;
+    }
+
+    .lantern {
+      width: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: top center;
+      animation: sway 3.8s ease-in-out infinite;
+    }
+
+    .lantern:nth-child(2) { animation-delay: 1.2s; }
+    .lantern-chain { width: 2px; height: 42px; background: var(--gold); }
+    .lantern-body {
+      width: 20px; height: 28px; border-radius: 6px;
+      border: 2px solid var(--gold-dark);
+      background: radial-gradient(circle, #fff3b0 0%, #f5b942 65%, #c67c1f 100%);
+      box-shadow: 0 0 18px rgba(245,185,66,0.85);
+    }
+
+    @keyframes sway { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+
+    .reveal { opacity: 0; transform: translateY(20px); transition: all 0.75s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .om-glow { font-size: 2.2rem; color: var(--burgundy); text-shadow: 0 0 14px rgba(198,154,63,0.6); }
+    .shloka { font-size: 0.8rem; color: var(--gold-dark); font-weight: 600; margin-bottom: 10px; }
+
+    .monogram-crest {
+      width: 82px; height: 82px; margin: 6px auto 12px;
+      border-radius: 50%; border: 2px solid var(--gold);
+      background: radial-gradient(circle, #fffdf8 0%, #f6e7cb 100%);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 18px rgba(198,154,63,0.28);
+      font-family: 'Great Vibes', cursive; font-size: 1.95rem; color: var(--burgundy);
+    }
+
+    .invite-line {
+      font-family: 'Cinzel', 'Noto Sans Devanagari', 'Anek Gujarati', serif;
+      font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--text); margin-bottom: 6px;
+    }
+
+    .event-title {
+      font-family: 'Cinzel', 'Noto Sans Devanagari', 'Noto Serif Gujarati', serif;
+      font-size: 1.95rem; font-weight: 700; letter-spacing: 5px;
+      color: var(--burgundy); text-transform: uppercase; margin-bottom: 8px;
+    }
+
+    .mr-mode .event-title, .gu-mode .event-title { letter-spacing: 1px; font-size: 1.9rem; }
+    .gu-mode { font-family: 'Anek Gujarati', sans-serif; }
+    .gu-mode .event-title, .gu-mode .couple-name, .gu-mode .venue-badge, .gu-mode .cd-title {
+      font-family: 'Noto Serif Gujarati', serif;
+    }
+
+    .couple-name {
+      font-family: 'Great Vibes', 'Noto Sans Devanagari', 'Noto Serif Gujarati', cursive;
+      font-size: 3rem; line-height: 1.15; color: var(--burgundy);
+    }
+
+    .mr-mode .couple-name { font-family: 'Noto Sans Devanagari', sans-serif; font-size: 2.15rem; font-weight: 700; }
+    .gu-mode .couple-name { font-family: 'Noto Serif Gujarati', serif; font-size: 2.2rem; font-weight: 700; }
+
+    .parent-line { font-size: 0.84rem; color: #5a2c34; margin-bottom: 4px; }
+    .ampersand { font-family: 'Great Vibes', cursive; font-size: 2rem; color: var(--gold-dark); line-height: 1; }
+
+    .split-date-box {
+      margin: 18px auto 14px; padding: 14px 10px;
+      background: rgba(255,255,255,0.75);
+      border: 1px solid rgba(198,154,63,0.55);
+      border-radius: 16px;
+    }
+
+    .month-label {
+      font-family: 'Cinzel', 'Noto Sans Devanagari', 'Noto Serif Gujarati', serif;
+      font-size: 0.82rem; letter-spacing: 2px; color: var(--gold-dark); font-weight: 700; margin-bottom: 6px;
+    }
+
+    .split-date { display: flex; align-items: center; justify-content: center; gap: 12px; }
+    .date-side {
+      flex: 1; border-top: 1.5px solid var(--burgundy); border-bottom: 1.5px solid var(--burgundy);
+      padding: 6px 4px; font-size: 0.82rem; font-weight: 700; color: var(--burgundy);
+    }
+
+    .date-day-num {
+      font-family: 'Cinzel', serif; font-size: 2.3rem; font-weight: 700;
+      color: var(--burgundy); line-height: 1; min-width: 58px;
+    }
+
+    .year-label { font-family: 'Cinzel', serif; font-size: 0.86rem; font-weight: 700; color: var(--gold-dark); margin-top: 4px; }
+
+    .venue-box {
+      background: rgba(255,255,255,0.78);
+      border: 1px solid rgba(198,154,63,0.55);
+      border-radius: 14px; padding: 14px 16px; margin: 14px 0;
+    }
+
+    .venue-badge {
+      display: inline-block; background: var(--burgundy); color: var(--gold-light);
+      font-size: 0.72rem; letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 4px 16px; border-radius: 20px; margin-bottom: 8px;
+    }
+
+    .venue-name { font-size: 1.08rem; font-weight: 700; color: var(--burgundy-dark); }
+    .venue-addr { font-size: 0.86rem; color: #5a2c34; line-height: 1.5; margin-top: 2px; }
+
+    .countdown-box {
+      background: rgba(255,255,255,0.72);
+      border: 1px solid rgba(198,154,63,0.5);
+      border-radius: 14px; padding: 12px; margin: 14px 0;
+    }
+
+    .cd-title { font-size: 0.76rem; font-weight: 700; color: var(--gold-dark); margin-bottom: 8px; letter-spacing: 0.8px; }
+    .cd-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .cd-cell {
+      background: linear-gradient(180deg, #fffdf9, #f5e5c8);
+      border: 1px solid var(--gold); border-radius: 10px; padding: 8px 4px;
+    }
+    .cd-num { font-family: 'Cinzel', serif; font-size: 1.2rem; font-weight: 700; color: var(--burgundy); display: block; }
+    .cd-lbl { font-size: 0.65rem; color: var(--gold-dark); font-weight: 600; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 16px 0 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px;
+      border-radius: 30px; text-decoration: none; font-size: 0.8rem; font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(69,11,22,0.2); }
+    .btn-primary { background: linear-gradient(135deg, var(--burgundy), var(--burgundy-dark)); color: var(--gold-light); border: 1px solid var(--gold); }
+    .btn-secondary { background: #fffaf2; color: var(--burgundy); border: 1.5px solid var(--gold); }
+
+    .compliments {
+      margin-top: 12px; padding-top: 12px; border-top: 1px dashed rgba(198,154,63,0.55);
+      font-size: 0.84rem; color: #5a2c34;
+    }
+    .compliments strong { display: block; color: var(--burgundy); margin-top: 2px; font-size: 0.94rem; }
+
+    .replay-btn {
+      background: none; border: none; color: var(--gold-dark); font-size: 0.76rem;
+      text-decoration: underline; cursor: pointer; margin-top: 12px; font-family: inherit;
+    }
+
+    @media (max-width: 460px) {
+      .card-arch { border-radius: 140px 140px 20px 20px; padding: 34px 14px 24px; }
+      .couple-name { font-size: 2.5rem; }
+      .mr-mode .couple-name, .gu-mode .couple-name { font-size: 1.95rem; }
+      .event-title { font-size: 1.65rem; letter-spacing: 3px; }
+    }
+  </style>
+</head>
+<body class="locked">
+  <canvas id="petals-canvas"></canvas>
+
+  <div class="envelope-overlay" id="envOverlay">
+    <div class="envelope-box">
+      <div class="env-flap"></div>
+      <div class="env-bottom"></div>
+      <div class="env-seal-wrap">
+        <button class="seal-btn" id="openBtn" aria-label="Open Reception Invitation">
+          <span class="seal-monogram">B & S</span>
+          <span class="seal-sub" id="sealText">Tap to Open</span>
+        </button>
+        <div class="seal-hint" id="sealHint">Reception Invitation</div>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrapper" id="mainWrapper">
+    <div class="top-bar">
+      <div class="lang-toggle">
+        <button class="lang-btn active" id="btnEn" onclick="setLang('en')">English</button>
+        <button class="lang-btn" id="btnMr" onclick="setLang('mr')">मराठी</button>
+        <button class="lang-btn" id="btnGu" onclick="setLang('gu')">ગુજરાતી</button>
+      </div>
+    </div>
+
+    <section class="card">
+      <div class="card-arch">
+        <div class="lanterns" aria-hidden="true">
+          <div class="lantern"><div class="lantern-chain"></div><div class="lantern-body"></div></div>
+          <div class="lantern"><div class="lantern-chain"></div><div class="lantern-body"></div></div>
+        </div>
+
+        <div class="reveal">
+          <div class="om-glow">ॐ</div>
+          <div class="shloka" id="txtShloka">|| Shree Ganeshaya Namah ||</div>
+          <div class="monogram-crest">B&amp;S</div>
+          <p class="invite-line" id="txtInviteLine">You are cordially invited to the</p>
+          <h1 class="event-title" id="txtEventTitle">Reception</h1>
+        </div>
+
+        <div class="reveal">
+          <div class="couple-name" id="txtGroom">Bhautik Patil</div>
+          <div class="parent-line" id="txtGroomParent">Son of Keval N. Patil</div>
+          <div class="ampersand">&amp;</div>
+          <div class="couple-name" id="txtBride">Snehal Chavan</div>
+          <div class="parent-line" id="txtBrideParent">Daughter of Suresh Chavan</div>
+        </div>
+
+        <div class="split-date-box reveal">
+          <div class="month-label" id="txtMonth">FEBRUARY</div>
+          <div class="split-date">
+            <div class="date-side" id="txtDay">SUNDAY</div>
+            <div class="date-day-num">21</div>
+            <div class="date-side" id="txtTime">7:30 PM Onwards</div>
+          </div>
+          <div class="year-label">2027</div>
+        </div>
+
+        <div class="venue-box reveal">
+          <span class="venue-badge" id="txtVenueBadge">Venue</span>
+          <div class="venue-name" id="txtVenueName">Mayur Restaurant &amp; Banquet</div>
+          <div class="venue-addr" id="txtVenueAddr">
+            Jasodanagar Cross Road, Near Fire Station,<br />Ahmedabad, Gujarat – 382445
+          </div>
+        </div>
+
+        <div class="countdown-box reveal">
+          <div class="cd-title" id="txtCdTitle">Counting Down to the Celebration</div>
+          <div class="cd-grid">
+            <div class="cd-cell"><span class="cd-num" id="cdDays">00</span><span class="cd-lbl" id="lblDays">Days</span></div>
+            <div class="cd-cell"><span class="cd-num" id="cdHours">00</span><span class="cd-lbl" id="lblHours">Hours</span></div>
+            <div class="cd-cell"><span class="cd-num" id="cdMins">00</span><span class="cd-lbl" id="lblMins">Mins</span></div>
+            <div class="cd-cell"><span class="cd-num" id="cdSecs">00</span><span class="cd-lbl" id="lblSecs">Secs</span></div>
+          </div>
+        </div>
+
+        <div class="actions reveal">
+          <a class="btn btn-primary" target="_blank" rel="noopener"
+             href="https://www.google.com/maps/search/?api=1&query=Mayur+Restaurant+and+Banquet+Jasodanagar+Cross+Road+Ahmedabad+382445">
+            📍 <span id="txtMapsBtn">Open Directions</span>
+          </a>
+          <a class="btn btn-secondary" target="_blank" rel="noopener"
+             href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Bhautik+%26+Snehal+Reception&dates=20270221T140000Z/20270221T173000Z&details=Reception+of+Bhautik+Patil+%26+Snehal+Chavan&location=Mayur+Restaurant+%26+Banquet,+Jasodanagar+Cross+Road,+Near+Fire+Station,+Ahmedabad">
+            📅 <span id="txtCalBtn">Add to Calendar</span>
+          </a>
+          <a class="btn btn-secondary" href="tel:+918141925693">
+            📞 <span id="txtCallBtn">Manish: 8141925693</span>
+          </a>
+        </div>
+
+        <div class="compliments reveal">
+          <span id="txtComplimentsLabel">With best compliments from</span>
+          <strong id="txtFamilies">The Chavan and Patil Families</strong>
+        </div>
+
+        <button class="replay-btn" id="replayBtn" onclick="closeEnv()">Replay envelope opening</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const content = {
+      en: {
+        sealText: "Tap to Open",
+        sealHint: "Reception Invitation",
+        shloka: "|| Shree Ganeshaya Namah ||",
+        inviteLine: "You are cordially invited to the",
+        eventTitle: "Reception",
+        groom: "Bhautik Patil",
+        groomParent: "Son of Keval N. Patil",
+        bride: "Snehal Chavan",
+        brideParent: "Daughter of Suresh Chavan",
+        month: "FEBRUARY",
+        day: "SUNDAY",
+        time: "7:30 PM Onwards",
+        venueBadge: "Venue",
+        venueName: "Mayur Restaurant & Banquet",
+        venueAddr: "Jasodanagar Cross Road, Near Fire Station,<br />Ahmedabad, Gujarat – 382445",
+        cdTitle: "Counting Down to the Celebration",
+        days: "Days", hours: "Hours", mins: "Mins", secs: "Secs",
+        mapsBtn: "Open Directions",
+        calBtn: "Add to Calendar",
+        callBtn: "Manish: 8141925693",
+        complimentsLabel: "With best compliments from",
+        families: "The Chavan and Patil Families",
+        replay: "Replay envelope opening"
+      },
+      mr: {
+        sealText: "उघडण्यासाठी टॅप करा",
+        sealHint: "स्वागत समारंभ निमंत्रण",
+        shloka: "|| श्री गणेशाय नमः ||",
+        inviteLine: "आपणास सप्रेम निमंत्रण !",
+        eventTitle: "स्वागत समारंभ",
+        groom: "भौतिक पाटील",
+        groomParent: "सुपुत्र: श्री. केवल एन. पाटील",
+        bride: "स्नेहल चव्हाण",
+        brideParent: "सुपुत्री: श्री. सुरेश चव्हाण",
+        month: "फेब्रुवारी",
+        day: "रविवार",
+        time: "सायं. ७:३० वाजता पुढे",
+        venueBadge: "स्थळ",
+        venueName: "मयूर रेस्टॉरंट आणि बँक्वेट",
+        venueAddr: "जशोदानगर क्रॉस रोड्स, फायर स्टेशनजवळ,<br />अहमदाबाद, गुजरात – ३८२४४५",
+        cdTitle: "समारंभासाठी उरलेला वेळ",
+        days: "दिवस", hours: "तास", mins: "मिनिटे", secs: "सेकंद",
+        mapsBtn: "गुगल मॅप्स दिशा",
+        calBtn: "कॅलेंडरमध्ये जतन करा",
+        callBtn: "मनीष: 8141925693",
+        complimentsLabel: "आपुलकीच्या शुभेच्छांसह",
+        families: "चव्हाण आणि पाटील परिवार",
+        replay: "पुन्हा लिफाफा उघडून पहा"
+      },
+      gu: {
+        sealText: "ખોલવા માટે ટૅપ કરો",
+        sealHint: "સ્વાગત સમારંભ આમંત્રણ",
+        shloka: "|| શ્રી ગણેશાય નમઃ ||",
+        inviteLine: "આપને સહર્ષ આમંત્રણ છે !",
+        eventTitle: "સ્વાગત સમારંભ",
+        groom: "ભૌતિક પાટીલ",
+        groomParent: "સुपુત્ર: શ્રી કેવલ એન. પાટીલ",
+        bride: "સ્નેહલ ચવાણ",
+        brideParent: "સुपુત્રી: શ્રી સુરેશ ચવાણ",
+        month: "ફેબ્રુઆરી",
+        day: "રવિવાર",
+        time: "સાંજે ૭:૩૦ વાગ્યાથી",
+        venueBadge: "સ્થળ",
+        venueName: "મયૂર રેસ્ટોરન્ટ અને બેંક્વેટ",
+        venueAddr: "જશોદાનગર ક્રોસ રોડ, ફાયર સ્ટેશન પાસે,<br />અમદાવાદ, ગુજરાત – ૩૮૨૪૪૫",
+        cdTitle: "ઉત્સવની કાઉન્ટડાઉન",
+        days: "દિવસ", hours: "કલાક", mins: "મિનિટ", secs: "સેકંડ",
+        mapsBtn: "ગૂગલ મેપ્સ રસ્તો",
+        calBtn: "કેલેન્ડરમાં ઉમેરો",
+        callBtn: "મનીષ: 8141925693",
+        complimentsLabel: "સ્નેહાધીન શુભેચ્છાઓ સહ",
+        families: "ચવાણ અને પાટીલ પરિવાર",
+        replay: "ફરીથી પરબીડિયું ખોલીને જુઓ"
+      }
+    };
+
+    function setLang(lang) {
+      const t = content[lang];
+      const w = document.getElementById("mainWrapper");
+      w.classList.toggle("mr-mode", lang === "mr");
+      w.classList.toggle("gu-mode", lang === "gu");
+      document.getElementById("btnEn").classList.toggle("active", lang === "en");
+      document.getElementById("btnMr").classList.toggle("active", lang === "mr");
+      document.getElementById("btnGu").classList.toggle("active", lang === "gu");
+
+      document.getElementById("sealText").textContent = t.sealText;
+      document.getElementById("sealHint").textContent = t.sealHint;
+      document.getElementById("txtShloka").textContent = t.shloka;
+      document.getElementById("txtInviteLine").textContent = t.inviteLine;
+      document.getElementById("txtEventTitle").textContent = t.eventTitle;
+      document.getElementById("txtGroom").textContent = t.groom;
+      document.getElementById("txtGroomParent").textContent = t.groomParent;
+      document.getElementById("txtBride").textContent = t.bride;
+      document.getElementById("txtBrideParent").textContent = t.brideParent;
+      document.getElementById("txtMonth").textContent = t.month;
+      document.getElementById("txtDay").textContent = t.day;
+      document.getElementById("txtTime").textContent = t.time;
+      document.getElementById("txtVenueBadge").textContent = t.venueBadge;
+      document.getElementById("txtVenueName").textContent = t.venueName;
+      document.getElementById("txtVenueAddr").innerHTML = t.venueAddr;
+      document.getElementById("txtCdTitle").textContent = t.cdTitle;
+      document.getElementById("lblDays").textContent = t.days;
+      document.getElementById("lblHours").textContent = t.hours;
+      document.getElementById("lblMins").textContent = t.mins;
+      document.getElementById("lblSecs").textContent = t.secs;
+      document.getElementById("txtMapsBtn").textContent = t.mapsBtn;
+      document.getElementById("txtCalBtn").textContent = t.calBtn;
+      document.getElementById("txtCallBtn").textContent = t.callBtn;
+      document.getElementById("txtComplimentsLabel").textContent = t.complimentsLabel;
+      document.getElementById("txtFamilies").textContent = t.families;
+      document.getElementById("replayBtn").textContent = t.replay;
+    }
+
+    const envOverlay = document.getElementById("envOverlay");
+    function showReveals() {
+      document.querySelectorAll(".reveal").forEach((el, i) => {
+        setTimeout(() => el.classList.add("visible"), 260 + i * 140);
+      });
+    }
+
+    document.getElementById("openBtn").addEventListener("click", () => {
+      envOverlay.classList.add("opened");
+      document.body.classList.remove("locked");
+      showReveals();
+    });
+
+    function closeEnv() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      document.querySelectorAll(".reveal").forEach(el => el.classList.remove("visible"));
+      envOverlay.classList.remove("opened");
+      document.body.classList.add("locked");
+    }
+
+    const target = new Date("2027-02-21T19:30:00+05:30").getTime();
+    function tick() {
+      const diff = Math.max(0, target - Date.now());
+      document.getElementById("cdDays").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+      document.getElementById("cdHours").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+      document.getElementById("cdMins").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+      document.getElementById("cdSecs").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    const canvas = document.getElementById("petals-canvas");
+    const ctx = canvas.getContext("2d");
+    let w, h;
+    const items = [];
+    function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
+    window.addEventListener("resize", resize);
+    resize();
+
+    const palette = ["#d9a7b0", "#c69a3f", "#f3c76b", "#8a2234"];
+    for (let i = 0; i < 28; i++) {
+      items.push({
+        x: Math.random() * w, y: Math.random() * h,
+        r: Math.random() * 5 + 3, sy: Math.random() * 0.7 + 0.35,
+        sx: Math.random() * 0.5 - 0.25, a: Math.random() * Math.PI * 2,
+        spin: Math.random() * 0.02 - 0.01, c: palette[i % palette.length],
+        alpha: Math.random() * 0.4 + 0.22, dot: i % 3 === 0
+      });
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      for (const p of items) {
+        p.y += p.sy; p.x += p.sx + Math.sin(p.a) * 0.25; p.a += p.spin;
+        if (p.y > h + 12) { p.y = -12; p.x = Math.random() * w; }
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a);
+        ctx.globalAlpha = p.alpha; ctx.fillStyle = p.c; ctx.beginPath();
+        if (p.dot) ctx.arc(0, 0, p.r * 0.45, 0, Math.PI * 2);
+        else ctx.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, Math.PI * 2);
+        ctx.fill(); ctx.restore();
+      }
+      requestAnimationFrame(draw);
+    }
+    draw();
+  </script>
+</body>
+</html>
