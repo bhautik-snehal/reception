@@ -6,7 +6,7 @@
   <title>Bhautik & Snehal | Reception Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Noto+Sans+Devanagari:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Gujarati:wght@400;500;600;700&family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Serif+Gujarati:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
       --cream: #fcf7ef;
@@ -26,7 +26,7 @@
     }
 
     body {
-      font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+      font-family: 'Poppins', 'Noto Sans Devanagari', 'Anek Gujarati', sans-serif;
       background: radial-gradient(circle at top, #fffaf2 0%, #f1e3ce 100%);
       color: var(--text-dark);
       min-height: 100vh;
@@ -146,16 +146,17 @@
     }
 
     .seal-sub {
-      font-family: 'Cinzel', serif;
+      font-family: 'Cinzel', 'Anek Gujarati', serif;
       font-size: 0.65rem;
       letter-spacing: 2px;
       text-transform: uppercase;
       margin-top: 4px;
       color: #f8e8be;
+      padding: 0 6px;
     }
 
     .seal-hint {
-      font-family: 'Cinzel', serif;
+      font-family: 'Cinzel', 'Anek Gujarati', serif;
       font-size: 0.85rem;
       color: var(--burgundy-dark);
       letter-spacing: 1.5px;
@@ -201,16 +202,17 @@
       border-radius: 30px;
       padding: 3px;
       box-shadow: 0 4px 12px rgba(107, 21, 37, 0.1);
+      gap: 2px;
     }
 
     .lang-btn {
       border: none;
       background: transparent;
       color: var(--burgundy);
-      font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
-      font-size: 0.8rem;
+      font-family: 'Poppins', 'Noto Sans Devanagari', 'Anek Gujarati', sans-serif;
+      font-size: 0.78rem;
       font-weight: 600;
-      padding: 6px 14px;
+      padding: 6px 13px;
       border-radius: 25px;
       cursor: pointer;
       transition: all 0.25s ease;
@@ -260,7 +262,7 @@
     }
 
     .shloka {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--gold-dark);
       letter-spacing: 0.6px;
       margin-bottom: 14px;
@@ -268,7 +270,7 @@
     }
 
     .invite-line {
-      font-family: 'Cinzel', 'Noto Sans Devanagari', serif;
+      font-family: 'Cinzel', 'Noto Sans Devanagari', 'Anek Gujarati', serif;
       font-size: 0.78rem;
       letter-spacing: 2px;
       text-transform: uppercase;
@@ -277,7 +279,7 @@
     }
 
     .event-title {
-      font-family: 'Cinzel', 'Noto Sans Devanagari', serif;
+      font-family: 'Cinzel', 'Noto Sans Devanagari', 'Noto Serif Gujarati', serif;
       font-size: 2rem;
       font-weight: 700;
       letter-spacing: 5px;
@@ -286,9 +288,26 @@
       text-transform: uppercase;
     }
 
-    .marathi-mode .event-title {
+    .marathi-mode .event-title,
+    .gujarati-mode .event-title {
       letter-spacing: 1px;
-      font-size: 1.9rem;
+      font-size: 1.95rem;
+    }
+
+    .gujarati-mode {
+      font-family: 'Anek Gujarati', sans-serif;
+    }
+
+    .gujarati-mode .event-title,
+    .gujarati-mode .couple-name,
+    .gujarati-mode .info-badge,
+    .gujarati-mode .countdown-title {
+      font-family: 'Noto Serif Gujarati', serif;
+    }
+
+    .gujarati-mode .invite-line {
+      letter-spacing: 0.5px;
+      font-size: 0.9rem;
     }
 
     .divider {
@@ -310,7 +329,7 @@
     }
 
     .couple-name {
-      font-family: 'Great Vibes', 'Noto Sans Devanagari', cursive;
+      font-family: 'Great Vibes', 'Noto Sans Devanagari', 'Noto Serif Gujarati', cursive;
       font-size: 3rem;
       line-height: 1.15;
       color: var(--burgundy);
@@ -323,6 +342,14 @@
       font-size: 2.15rem;
       font-weight: 700;
       margin: 6px 0;
+    }
+
+    .gujarati-mode .couple-name {
+      font-family: 'Noto Serif Gujarati', serif;
+      font-size: 2.25rem;
+      font-weight: 700;
+      margin: 6px 0;
+      letter-spacing: 0.5px;
     }
 
     .parent-line {
@@ -346,7 +373,12 @@
       color: #6a3d45;
       max-width: 380px;
       margin: 14px auto 18px;
-      line-height: 1.5;
+      line-height: 1.55;
+    }
+
+    .gujarati-mode .blessings {
+      font-style: normal;
+      font-size: 0.92rem;
     }
 
     /* Info Boxes */
@@ -362,13 +394,18 @@
       display: inline-block;
       background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
       color: var(--gold-light);
-      font-family: 'Cinzel', 'Noto Sans Devanagari', serif;
+      font-family: 'Cinzel', 'Noto Sans Devanagari', 'Noto Serif Gujarati', serif;
       font-size: 0.72rem;
       letter-spacing: 2px;
       text-transform: uppercase;
       padding: 4px 16px;
       border-radius: 20px;
       margin-bottom: 8px;
+    }
+
+    .gujarati-mode .info-badge {
+      letter-spacing: 0.8px;
+      font-size: 0.78rem;
     }
 
     .info-primary {
@@ -386,12 +423,17 @@
 
     /* Countdown */
     .countdown-title {
-      font-family: 'Cinzel', 'Noto Sans Devanagari', serif;
+      font-family: 'Cinzel', 'Noto Sans Devanagari', 'Noto Serif Gujarati', serif;
       font-size: 0.75rem;
       letter-spacing: 1.8px;
       color: var(--gold-dark);
       text-transform: uppercase;
       margin-bottom: 8px;
+    }
+
+    .gujarati-mode .countdown-title {
+      letter-spacing: 0.5px;
+      font-size: 0.82rem;
     }
 
     .countdown-grid {
@@ -489,8 +531,10 @@
 
     @media (max-width: 420px) {
       .couple-name { font-size: 2.55rem; }
+      .gujarati-mode .couple-name { font-size: 1.95rem; }
       .event-title { font-size: 1.65rem; letter-spacing: 3px; }
       .card-inner { padding: 28px 14px 24px; }
+      .lang-btn { font-size: 0.74rem; padding: 6px 10px; }
     }
   </style>
 </head>
@@ -516,6 +560,7 @@
       <div class="lang-toggle" role="group" aria-label="Language switch">
         <button class="lang-btn active" id="btnEn" onclick="setLang('en')">English</button>
         <button class="lang-btn" id="btnMr" onclick="setLang('mr')">मराठी</button>
+        <button class="lang-btn" id="btnGu" onclick="setLang('gu')">ગુજરાતી</button>
       </div>
     </div>
 
@@ -527,7 +572,7 @@
         <div class="corner corner-br"></div>
 
         <div class="ganesha-icon">ॐ</div>
-        <div class="shloka" id="txtShloka">|| श्री गणेशाय नमः ||</div>
+        <div class="shloka" id="txtShloka">|| Shree Ganeshaya Namah ||</div>
 
         <p class="invite-line" id="txtInviteLine">You are cordially invited to the</p>
         <h1 class="event-title" id="txtEventTitle">Reception</h1>
@@ -602,7 +647,7 @@
 
         <div class="compliments">
           <span id="txtComplimentsLabel">With best compliments from</span>
-          <strong id="txtFamilies">The Patil and Chavan Families</strong>
+          <strong id="txtFamilies">The Chavan and Patil Families</strong>
         </div>
 
         <button class="replay-btn" id="replayBtn" onclick="closeCurtains()">
@@ -640,7 +685,7 @@
         calBtn: "Add to Calendar",
         callBtn: "Manish: 8141925693",
         complimentsLabel: "With best compliments from",
-        families: "The Patil and Chavan Families",
+        families: "The Chavan and Patil Families",
         replay: "Replay curtain opening"
       },
       mr: {
@@ -671,6 +716,35 @@
         complimentsLabel: "आपुलकीच्या शुभेच्छांसह",
         families: "चव्हाण आणि पाटील परिवार",
         replay: "पुन्हा पडदे उघडून पहा"
+      },
+      gu: {
+        sealText: "ખોલવા માટે ટૅપ કરો",
+        sealHint: "સ્વાગત સમારંભ આમંત્રણ",
+        shloka: "|| શ્રી ગણેશાય નમઃ ||",
+        inviteLine: "આપને સહર્ષ આમંત્રણ છે !",
+        eventTitle: "સ્વાગત સમારંભ",
+        groom: "ભૌતિક પાટીલ",
+        groomParent: "સुपુત્ર: શ્રી કેવલ એન. પાટીલ",
+        bride: "સ્નેહલ ચવાણ",
+        brideParent: "સुपુત્રી: શ્રી સુરેશ ચવાણ",
+        blessings: "અમારા નવા જીવનની શરૂઆતમાં આપની શુભ ઉપસ્થિતિ અમારા માટે આનંદ અને આશીર્વાદરૂપ બનશે.",
+        dateBadge: "તારીખ અને સમય",
+        date: "રવિવાર, ૨૧ ફેબ્રુઆરી ૨૦૨૭",
+        time: "સાંજે ૭:૩૦ વાગ્યાથી",
+        countdownTitle: "ઉત્સવની કાઉન્ટડાઉન",
+        days: "દિવસ",
+        hours: "કલાક",
+        mins: "મિનિટ",
+        secs: "સેકંડ",
+        venueBadge: "સ્થળ",
+        venueName: "મયૂર રેસ્ટોરન્ટ અને બેંક્વેટ",
+        venueAddr: "જશોદાનગર ક્રોસ રોડ, ફાયર સ્ટેશન પાસે,<br />અમદાવાદ, ગુજરાત – ૩૮૨૪૪૫",
+        mapsBtn: "ગૂગલ મેપ્સ રસ્તો",
+        calBtn: "કેલેન્ડરમાં ઉમેરો",
+        callBtn: "મનીષ: 8141925693",
+        complimentsLabel: "સ્નેહાધીન શુભેચ્છાઓ સહ",
+        families: "ચવાણ અને પાટીલ પરિવાર",
+        replay: "ફરીથી પડદા ખોલીને જુઓ"
       }
     };
 
@@ -678,8 +752,11 @@
       const t = content[lang];
       const wrapper = document.getElementById("inviteWrapper");
       wrapper.classList.toggle("marathi-mode", lang === "mr");
+      wrapper.classList.toggle("gujarati-mode", lang === "gu");
+
       document.getElementById("btnEn").classList.toggle("active", lang === "en");
       document.getElementById("btnMr").classList.toggle("active", lang === "mr");
+      document.getElementById("btnGu").classList.toggle("active", lang === "gu");
 
       document.getElementById("sealText").textContent = t.sealText;
       document.getElementById("sealHint").textContent = t.sealHint;
